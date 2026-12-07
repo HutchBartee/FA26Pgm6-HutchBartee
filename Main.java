@@ -5,8 +5,7 @@ public class Main{
 
         System.out.println("Welcome to My Final Project");
 
-        //Hello
-        //hello2
-
+        Job testJob = new Job(1200, 2000,"St. Luke's", "Nurse", 15.5);
+        System.out.println(testJob);
     }
 }
