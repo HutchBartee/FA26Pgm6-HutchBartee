@@ -1,0 +1,11 @@
+FIELD,POSITION,START_HOUR,END_HOUR,PPH,LOCATION
+retail,register,700,1500,8.15,X
+retail,stocking,900,1700,8.15,X
+food,register,1000,1600,10.00,X
+food,kitchen,900,1700,12.45,X
+retail,kitchen,700,1500,8.15,X
+food,kitchen,nine,five,9.00,X
+other,reception,900,1600,15.45,X
+food,waiting,1200,1500,8.10,X
+other,janitor,1200,1500,10.45,X
+retail,janitor,1300,1800,11.35,X
