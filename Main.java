@@ -1,11 +1,17 @@
+import java.util.*;
 
+//NAMES: Axol H and Hutch B
 public class Main{
 
     public static void main(String args[]) {
 
-        System.out.println("Welcome to My Final Project");
+        System.out.println("Welcome to Our Final Project");
+        Scanner scanner = new Scanner(System.in);
+        String inputFile  = "jobsListInput.csv";
+        String errorFile  = "error.txt";
 
-        Job testJob = new Job(1200, 2000,"St. Luke's", "Nurse", 15.5);
-        System.out.println(testJob);
+        ArrayList<Job> jobs = new ArrayList<>();
+        Functions.processJobsListInput(inputFile, errorFile, jobs);
+        Functions.listJobs(jobs);
     }
 }
