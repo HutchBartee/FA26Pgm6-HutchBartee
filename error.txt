@@ -1,0 +1,6 @@
+ERROR - Invalid pay | PARTTIME,other,mechanic,0900,1600,fifteen dollars,X
+ERROR - [kitchen] is not a valid field in [retail] | INTERNSHIP,retail,kitchen,0700,1500,18.15,X,YES
+ERROR - Invalid Start or End time | PARTTIME,food,kitchen,nine,five,19.00,X
+ERROR - Insufficient pay: $2.25 | FULLTIME,healthcare,nurse,0900,1700,2.25,X
+ERROR - Insufficient pay: $11.15 | PARTTIME,food,kitchen,0800,1400,11.15,X
+ERROR - [hi_axol] is not a valid field in [retail] | PARTTIME,retail,hi_axol,0000,0000,67.67,X

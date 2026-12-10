@@ -1,8 +1,6 @@
 import java.io.*;
 import java.util.*;
 
-import javax.sound.midi.Instrument;
-
 public class Functions{
     public static void processJobsListInput(String filename, String errorLog, ArrayList<Job> jobs){
         try(
@@ -29,7 +27,15 @@ public class Functions{
                             try{
                                 double pay = Double.parseDouble(tokens[5]);
                                 if(ensureMinWage(pay)){
-                                    processJob(line, tokens[0], tokens[1], tokens[2], corStartTime, corEndTime, pay, tokens[6], jobs, errorLog);
+                                    if(ensureValidPos(tokens[1],tokens[2])){
+                                        if(tokens.length == 8){
+                                            processJob(line, tokens[0], tokens[1], tokens[2], corStartTime, corEndTime, pay, tokens[6], tokens[7], jobs, errorLog);
+                                        }
+                                        else{
+                                            processJob(line, tokens[0], tokens[1], tokens[2], corStartTime, corEndTime, pay, tokens[6], "null", jobs, errorLog);
+                                        }
+                                    }
+                                    else errWriter.println("ERROR - [" + tokens[2] + "] is not a valid field in [" + tokens[1] + "] | " + line);
                                 }
                                 else{
                                     errWriter.println("ERROR - Insufficient pay: $" + pay + " | " + line);
@@ -43,9 +49,12 @@ public class Functions{
                             errWriter.println("ERROR - Invalid Start or End time | " + line);
                         }
                     }
+                    /*else{ // caused broken NULL characters to appear in error.txt. why??
+                        errWriter.println("ERROR - Invalid Start or End time | " + line);
+                    }*/
                 }
                 catch(Exception e){
-                    errWriter.println("Error - " + line);
+                    errWriter.println("ERROR | " + line);
                 }
             }
         }
@@ -54,7 +63,7 @@ public class Functions{
         }
     }
 
-    public static void processJob(String line, String type, String field, String position, String startHour, String endHour, double pay, String location, ArrayList<Job> jobs, String errorLog){
+    public static void processJob(String line, String type, String field, String position, String startHour, String endHour, double pay, String location, String isCredit, ArrayList<Job> jobs, String errorLog){
         try(PrintWriter errWriter = new PrintWriter(new FileWriter(errorLog))){
             if(type.equalsIgnoreCase("fulltime")){
                 Job i = new Job(field, startHour, endHour, location, position, pay);
@@ -65,7 +74,7 @@ public class Functions{
                 jobs.add(i);
             }
             else if(type.equalsIgnoreCase("internship")){
-                Job i = new Internship(field, startHour, endHour, location, position, pay);
+                Job i = new Internship(field, startHour, endHour, location, position, pay, isCredit);
                 jobs.add(i);
             }
             else{
@@ -96,9 +105,33 @@ public class Functions{
         if(pay >= 15.00) return true;
         else return false;
     }
+
+    public static boolean ensureValidPos(String field, String position){
+        List<String> validRetail = Arrays.asList("register","stocking","janitor","delivery");
+        List<String> validFood = Arrays.asList("register","kitchen","janitor","delivery","waiting");
+        List<String> validHealthcare = Arrays.asList("reception","nurse","janitor");
+        if(field.equalsIgnoreCase("retail")){
+            for(String v : validRetail){
+                if(position.equalsIgnoreCase(v)) return true;
+            }
+        }
+        else if(field.equalsIgnoreCase("food")){
+            for(String v : validFood){
+                if(position.equalsIgnoreCase(v)) return true;
+            }
+        }
+        else if(field.equalsIgnoreCase("healthcare")){
+            for(String v : validHealthcare){
+                if(position.equalsIgnoreCase(v)) return true;
+            }
+        }
+        else if(field.equalsIgnoreCase("other")) return true;
+        return false;
+    }
+
     public static void listJobs(ArrayList<Job> jobs){
         System.out.println("\n\nFULL JOBS LIST");
-        String header = String.format("%-15s%-15s%-5s    %5s%9s", "FIELD", "POSITION", "PAY $", "START", "END");
+        String header = String.format("%-15s%-15s%-5s    %5s%9s%10s", "FIELD", "POSITION", "PAY $", "START", "END", "CREDIT?");
         System.out.println(header);
         for (Job i : jobs){
             System.out.println(i);
