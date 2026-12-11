@@ -129,11 +129,52 @@ public class Functions{
         return false;
     }
 
+    public static void listJobsByType(ArrayList<Job> jobs, Scanner scanner){
+        int choice = 0;
+        System.out.print("\nChoose Job Type You Would Like To See:\n" +
+                        "1. Full-time\n" +
+                        "2. Part-time\n" +
+                        "3. Internship\n" +
+                        "4. Cancel\n" +
+                        "Enter choice: ");
+        choice = scanner.nextInt();
+        if(choice == 1){
+            System.out.println("\n\nFULL-TIME JOBS");
+            String header = String.format("%-15s%-15s%-5s    %5s%9s", "FIELD", "POSITION", "PAY $", "START", "END");
+            System.out.println(header);
+            for(Job i : jobs){
+                if(i.getClass() == Job.class){
+                    System.out.println(i);
+                }
+            }
+        }
+        else if(choice == 2){
+            System.out.println("\n\nPART-TIME JOBS");
+            String header = String.format("%-15s%-15s%-5s    %5s%9s", "FIELD", "POSITION", "PAY $", "START", "END");
+            System.out.println(header);
+            for(Job i : jobs){
+                if(i.getClass() == PartTime.class){
+                    System.out.println(i);
+                }
+            }
+        }
+        else if(choice == 3){
+            System.out.println("\n\nINTERNSHIPS");
+            String header = String.format("%-15s%-15s%-5s    %5s%9s%10s", "FIELD", "POSITION", "PAY $", "START", "END", "CREDIT?");
+            System.out.println(header);
+            for(Job i : jobs){
+                if(i.getClass() == Internship.class){
+                    System.out.println(i);
+                }
+            }
+        }
+    }
+    
     public static void listJobs(ArrayList<Job> jobs){
         System.out.println("\n\nFULL JOBS LIST");
         String header = String.format("%-15s%-15s%-5s    %5s%9s%10s", "FIELD", "POSITION", "PAY $", "START", "END", "CREDIT?");
         System.out.println(header);
-        for (Job i : jobs){
+        for(Job i : jobs){
             System.out.println(i);
         }
     }

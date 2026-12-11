@@ -1,4 +1,3 @@
-import java.util.*;
 public class PartTime extends Job{
 
     public PartTime(String field, String timeStart, String timeEnd, String location, String position, double pay){

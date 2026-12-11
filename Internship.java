@@ -1,4 +1,3 @@
-import java.util.*;
 public class Internship extends Job{
     private String isCredit;
 
