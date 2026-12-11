@@ -156,7 +156,7 @@ public class Functions{
         return false;
     }
 
-    public static void choiceThree(Scanner scanner){
+    public static void addOrRemove(Scanner scanner){
         int twoChoice = 0;
         System.out.println("\n1. Add Position\n" +
                             "2. Remove Position\n" +
@@ -180,12 +180,12 @@ public class Functions{
                         threeChoice = 4;
                         twoChoice = 3;
                     }
-                    if(threeChoice == 2){
+                    else if(threeChoice == 2){
                         Functions.addValidPos(newPos,"validFood.txt");
                         threeChoice = 4;
                         twoChoice = 3;
                     }
-                    if(threeChoice == 3){
+                    else if(threeChoice == 3){
                         Functions.addValidPos(newPos,"validHealthcare.txt");
                         threeChoice = 4;
                         twoChoice = 3;
@@ -213,12 +213,12 @@ public class Functions{
                         threeChoice = 4;
                         twoChoice = 3;
                     }
-                    if(threeChoice == 2){
+                    else if(threeChoice == 2){
                         Functions.removeValidPos("food", delPos,"validFood.txt");
                         threeChoice = 4;
                         twoChoice = 3;
                     }
-                    if(threeChoice == 3){
+                    else if(threeChoice == 3){
                         Functions.removeValidPos("healthcare", delPos,"validHealthcare.txt");
                         threeChoice = 4;
                         twoChoice = 3;
@@ -246,17 +246,21 @@ public class Functions{
     }
 
     public static void removeValidPos(String field, String position, String file){
-        try(BufferedWriter clear = new BufferedWriter(new FileWriter(file));
-            BufferedWriter writer = new BufferedWriter(new FileWriter(file,true));
+        try(BufferedWriter writer = new BufferedWriter(new FileWriter(file,true));
             BufferedReader reader = new BufferedReader(new FileReader(file))){
             if(ensureValidPos(field,position)){
                 String line = reader.readLine();
                 String[] tokens = line.split(",");
-                clear.write("");
-                for(String i : tokens){
-                    if(!i.equalsIgnoreCase(position)){
-                        writer.write(i + ",");
+
+                try(BufferedWriter clear = new BufferedWriter(new FileWriter(file))){
+                    clear.write("");
+                    for(String i : tokens){
+                        if(!i.equalsIgnoreCase(position)){
+                            writer.write(i + ",");
+                        }
                     }
+                } catch (Exception F){
+                    System.out.println("Error.");
                 }
             }
             else{

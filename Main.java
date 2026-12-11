@@ -29,7 +29,7 @@ public class Main{
                 Functions.listJobsByType(jobs, scanner);
             }
             else if(choice == 3){
-                Functions.choiceThree(scanner);
+                Functions.addOrRemove(scanner);
             }
             else if(choice == 4){
                 continue;
