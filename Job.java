@@ -43,7 +43,6 @@ public class Job{
     public void setPay(double pay) { this.pay = pay; }
 
     //default ToString method
-
     public String toString(){
         return String.format("%-15s%-15s%.2f    %5s%9s", field, position, pay, timeStart, timeEnd);
     }

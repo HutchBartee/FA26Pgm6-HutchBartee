@@ -1,1 +1,1 @@
-register,kitchen,janitor,delivery,waiting
+register,kitchen,janitor,delivery,waiting,
