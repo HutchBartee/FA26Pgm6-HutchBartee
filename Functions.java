@@ -107,26 +107,165 @@ public class Functions{
     }
 
     public static boolean ensureValidPos(String field, String position){
-        List<String> validRetail = Arrays.asList("register","stocking","janitor","delivery");
-        List<String> validFood = Arrays.asList("register","kitchen","janitor","delivery","waiting");
-        List<String> validHealthcare = Arrays.asList("reception","nurse","janitor");
+        List<String> validRetail = new ArrayList<String>();
+        List<String> validFood = new ArrayList<String>();
+        List<String> validHealthcare = new ArrayList<String>();
         if(field.equalsIgnoreCase("retail")){
-            for(String v : validRetail){
-                if(position.equalsIgnoreCase(v)) return true;
+            String validSource = "validRetail.txt";
+            try(BufferedReader reader = new BufferedReader(new FileReader(validSource))){
+                String line = reader.readLine();
+                String[] tokens = line.split(",");
+                for(String i : tokens) validRetail.add(i);
+                for(String v : validRetail){
+                    if(position.equalsIgnoreCase(v)) return true;
+                }
+            }
+            catch(Exception e){
+                System.out.println("Error | Position invalid.");
             }
         }
         else if(field.equalsIgnoreCase("food")){
-            for(String v : validFood){
-                if(position.equalsIgnoreCase(v)) return true;
+            String validSource = "validFood.txt";
+            try(BufferedReader reader = new BufferedReader(new FileReader(validSource))){
+                String line = reader.readLine();
+                String[] tokens = line.split(",");
+                for(String i : tokens) validFood.add(i);
+                for(String v : validFood){
+                    if(position.equalsIgnoreCase(v)) return true;
+                }
+            }
+            catch(Exception e){
+                System.out.println("Error | Position invalid.");
             }
         }
         else if(field.equalsIgnoreCase("healthcare")){
-            for(String v : validHealthcare){
-                if(position.equalsIgnoreCase(v)) return true;
+            String validSource = "validHealthcare.txt";
+            try(BufferedReader reader = new BufferedReader(new FileReader(validSource))){
+                String line = reader.readLine();
+                String[] tokens = line.split(",");
+                for(String i : tokens)validHealthcare.add(i);
+                for(String v : validRetail){
+                    if(position.equalsIgnoreCase(v)) return true;
+                }
+            }
+            catch(Exception e){
+                System.out.println("Error | Position invalid.");
             }
         }
         else if(field.equalsIgnoreCase("other")) return true;
         return false;
+    }
+
+    public static void choiceThree(Scanner scanner){
+        int twoChoice = 0;
+        System.out.println("\n1. Add Position\n" +
+                            "2. Remove Position\n" +
+                            "3. Back");
+        twoChoice = scanner.nextInt();
+        while(twoChoice != 3){
+            if(twoChoice == 1){
+                System.out.println("Enter new position:");
+                scanner.nextLine();
+                String newPos = scanner.nextLine();
+                int threeChoice = 0;
+                System.out.println("\nAdd to:\n" +
+                                    "1. Retail\n" +
+                                    "2. Food\n" +
+                                    "3. Healthcare\n" +
+                                    "4. Back");
+                threeChoice = scanner.nextInt();
+                while(threeChoice != 4){
+                    if(threeChoice == 1){
+                        Functions.addValidPos(newPos,"validRetail.txt");
+                        threeChoice = 4;
+                        twoChoice = 3;
+                    }
+                    if(threeChoice == 2){
+                        Functions.addValidPos(newPos,"validFood.txt");
+                        threeChoice = 4;
+                        twoChoice = 3;
+                    }
+                    if(threeChoice == 3){
+                        Functions.addValidPos(newPos,"validHealthcare.txt");
+                        threeChoice = 4;
+                        twoChoice = 3;
+                    }
+                    else{
+                        System.out.println("Invalid option. Try again.");
+                        threeChoice = 4;
+                    }
+                }
+            }
+            else if(twoChoice == 2){
+                System.out.println("Enter position to remove:");
+                scanner.nextLine();
+                String delPos = scanner.nextLine();
+                int threeChoice = 0;
+                System.out.println("\nRemove from:\n" +
+                                    "1. Retail\n" +
+                                    "2. Food\n" +
+                                    "3. Healthcare\n" +
+                                    "4. Back");
+                threeChoice = scanner.nextInt();
+                while(threeChoice != 4){
+                    if(threeChoice == 1){
+                        Functions.removeValidPos("retail", delPos,"validRetail.txt");
+                        threeChoice = 4;
+                        twoChoice = 3;
+                    }
+                    if(threeChoice == 2){
+                        Functions.removeValidPos("food", delPos,"validFood.txt");
+                        threeChoice = 4;
+                        twoChoice = 3;
+                    }
+                    if(threeChoice == 3){
+                        Functions.removeValidPos("healthcare", delPos,"validHealthcare.txt");
+                        threeChoice = 4;
+                        twoChoice = 3;
+                    }
+                    else{
+                        System.out.println("Invalid option. Try again.");
+                        threeChoice = 4;
+                    }
+                }
+            }
+            else{
+                System.out.println("Invalid input. Please try again.");
+            }
+        }
+    }
+
+    public static void addValidPos(String position, String file){
+        try(BufferedWriter writer = new BufferedWriter(new FileWriter(file,true))){
+            writer.write(position + ",");
+            System.out.println("Position successfully added.");
+        }
+        catch(Exception e){
+            System.out.println("Error.");
+        }
+    }
+
+    public static void removeValidPos(String field, String position, String file){
+        try(BufferedWriter clear = new BufferedWriter(new FileWriter(file));
+            BufferedWriter writer = new BufferedWriter(new FileWriter(file,true));
+            BufferedReader reader = new BufferedReader(new FileReader(file))){
+            if(ensureValidPos(field,position)){
+                String line = reader.readLine();
+                String[] tokens = line.split(",");
+                clear.write("");
+                for(String i : tokens){
+                    if(!i.equalsIgnoreCase(position)){
+                        writer.write(i + ",");
+                    }
+                }
+            }
+            else{
+                System.out.println("Invalid position.");
+            }
+        }
+        catch(Exception e){
+            System.out.println("Error.");
+        }
     }
 
     public static void listJobsByType(ArrayList<Job> jobs, Scanner scanner){

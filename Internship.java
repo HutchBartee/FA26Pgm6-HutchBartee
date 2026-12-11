@@ -8,7 +8,7 @@ public class Internship extends Job{
 
     public String getIsCredit(){return isCredit;}
 
-    public void setIsCredit(){this.isCredit = isCredit;}
+    public void setIsCredit(String isCredit){this.isCredit = isCredit;}
 
     @Override
     public String toString(){

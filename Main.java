@@ -13,12 +13,13 @@ public class Main{
 
         int choice = 0;
         //print the menu & stay in loop until '3' is chosen
-        while(choice != 3){
+        while(choice != 4){
             System.out.print("\nWelcome to the Job Database\n" +
                                 "Your choices are:\n" +
                                 "1. List All Jobs\n" +
                                 "2. Find Jobs of Specific Type\n" +
-                                "3. Exit\n" +
+                                "3. Add/Remove Valid Position to Field\n" +
+                                "4. Exit\n" +
                                 "Enter choice: ");
             choice = scanner.nextInt();
             if(choice == 1){
@@ -28,6 +29,9 @@ public class Main{
                 Functions.listJobsByType(jobs, scanner);
             }
             else if(choice == 3){
+                Functions.choiceThree(scanner);
+            }
+            else if(choice == 4){
                 continue;
             }
             else{
