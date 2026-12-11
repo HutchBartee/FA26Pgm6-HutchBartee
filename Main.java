@@ -1,6 +1,7 @@
 import java.util.*;
 
 //NAMES: Axol H and Hutch B
+//NOTE: jobsListInput.csv is pretty nonsensical. it is there purely for testing and showcasing.
 public class Main{
     public static void main(String args[]){
         System.out.println("Welcome to Our Final Project");
